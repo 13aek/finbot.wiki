@@ -1,5 +1,3 @@
-# Code Convention
-
 ## ☑️ 코드 포맷팅 도구
 
 ### 1. Black Formatter
