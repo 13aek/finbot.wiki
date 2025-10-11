@@ -20,7 +20,7 @@ git checkout develop
 git pull origin develop
 
 # 1. 새로운 브랜치 생성
-git checkout -b feature/기능명
+git checkout -b feature/이슈번호-기능명
 
 # 2. 코드 작업 및 커밋
 git add .
@@ -36,8 +36,8 @@ git checkout develop
 git pull origin develop
 
 # 6. 불필요한 브랜치 삭제
-git branch -d feature/기능명
-git push origin --delete feature/기능명
+git branch -d feature/이슈번호-기능명
+git push origin --delete feature/이슈번호-기능명
 
 ```
 
@@ -49,7 +49,7 @@ git push origin --delete feature/기능명
 | --- | --- | --- |
 | **master** | 배포용 | 최종 완성본 코드 (직접 커밋 금지) |
 | **develop** | 통합 개발용 | 여러 기능(feature) 브랜치를 합치는 메인 개발 브랜치 |
-| **feature/기능명** | 기능 개발용 | 각자 맡은 기능 단위로 생성하는 브랜치 |
+| **feature/이슈번호-기능명** | 기능 개발용 | 각자 맡은 기능 단위로 생성하는 브랜치 |
 
 📌 **기본 원칙**
 
@@ -109,14 +109,14 @@ git pull origin develop
 ## 3️⃣ 새로운 기능 브랜치 생성
 
 ```bash
-git checkout -b feature/기능명
+git checkout -b feature/이슈번호-기능명
 
 ```
 
 예시:
 
 ```bash
-git checkout -b feature/login
+git checkout -b feature/#1-login
 
 ```
 
@@ -149,11 +149,11 @@ git commit -m "feat: 로그인 기능 구현"
 ## 5️⃣ 작업 브랜치 원격에 Push
 
 ```bash
-git push origin feature/login
+git push origin feature/#1-login
 
 ```
 
-> 이제 GitHub에 feature/login 브랜치가 올라가며,
+> 이제 GitHub에 feature/#1-login 브랜치가 올라가며,
 > 
 > 
 > 이후 Pull Request(PR)를 통해 develop으로 병합할 수 있습니다.
@@ -202,10 +202,10 @@ git pull origin develop
 
 ```bash
 # 로컬 브랜치 삭제
-git branch -d feature/login
+git branch -d feature/#1-login
 
 # 원격 브랜치 삭제
-git push origin --delete feature/login
+git push origin --delete feature/#1-login
 
 ```
 
