@@ -27,7 +27,7 @@ git add .
 git commit -m "feat: 기능 설명"
 
 # 3. 원격 저장소에 push
-git push origin feature/기능명
+git push origin feature/이슈번호-기능명
 
 # 4. GitHub에서 PR 생성 → develop merge
 
@@ -116,7 +116,7 @@ git checkout -b feature/이슈번호-기능명
 예시:
 
 ```bash
-git checkout -b feature/#1-login
+git checkout -b feature/1-login
 
 ```
 
@@ -149,11 +149,11 @@ git commit -m "feat: 로그인 기능 구현"
 ## 5️⃣ 작업 브랜치 원격에 Push
 
 ```bash
-git push origin feature/#1-login
+git push origin feature/1-login
 
 ```
 
-> 이제 GitHub에 feature/#1-login 브랜치가 올라가며,
+> 이제 GitHub에 feature/1-login 브랜치가 올라가며,
 > 
 > 
 > 이후 Pull Request(PR)를 통해 develop으로 병합할 수 있습니다.
@@ -202,10 +202,10 @@ git pull origin develop
 
 ```bash
 # 로컬 브랜치 삭제
-git branch -d feature/#1-login
+git branch -d feature/1-login
 
 # 원격 브랜치 삭제
-git push origin --delete feature/#1-login
+git push origin --delete feature/1-login
 
 ```
 
