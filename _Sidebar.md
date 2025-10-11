@@ -1,4 +1,4 @@
-<h1><a href=https://github.com/13aek/finbot/wiki></h1>
+<h1><a href=https://github.com/13aek/finbot/wiki>Home</h1>
 
 <h2>⚙️ Git & Code Convention</h2>
 <ul>
