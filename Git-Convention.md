@@ -10,19 +10,19 @@
 | --- | --- | --- |
 | `master` | 배포용 | 완성된 코드만 들어가는 메인 브랜치 |
 | `develop` | 개발용 | 각자 작업이 합쳐지는 브랜치 |
-| `feature/기능명` | 기능 개발용 | 새로운 기능이나 수정 작업용 브랜치 |
+| `feature/이슈번호-기능명` | 기능 개발용 | 새로운 기능이나 수정 작업용 브랜치 |
 
 📌 **예시**
 
 ```bash
-feature/login
-feature/crawling
-feature/database-model
+feature/#1-login
+feature/#13-crawling
+feature/#42-database-model
 ```
 
 🔹 **규칙**
 
-- 각자 기능을 `feature/기능명` 브랜치에서 개발
+- 각자 기능을 `feature/이슈번호-기능명` 브랜치에서 개발
 - 완료 후 `develop`에 Pull Request
 - 최종 검증 후 `master`에 병합 (배포용)
 
