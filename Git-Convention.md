@@ -1,30 +1,77 @@
 ## ✅ 1. 브랜치 전략 (Branch Strategy)
 
-> 브랜치는 코드 작업의 독립 공간
-> 
-> 
-> 어떤 브랜치에서 어떤 작업을 할지 명확히 나눠야됨
-> 
+### 🧭 브랜치 네이밍 규칙 (Branch Naming Convention)
 
-| 브랜치 이름 | 용도 | 설명 |
-| --- | --- | --- |
-| `master` | 배포용 | 완성된 코드만 들어가는 메인 브랜치 |
-| `develop` | 개발용 | 각자 작업이 합쳐지는 브랜치 |
-| `feature/이슈번호-기능명` | 기능 개발용 | 새로운 기능이나 수정 작업용 브랜치 |
+> 모든 브랜치는 다음 규칙에 따라 생성합니다.  
+> **`[브랜치타입]/[이슈번호]-[작업내용]`**  
+> 예시: `feature/12-login`, `fix/34-login-bug`
 
-📌 **예시**
+---
+
+### 📂 브랜치 종류별 가이드
+
+| 브랜치 이름 | 용도 | 설명 | 예시 |
+|--------------|------|------|------|
+| `master` | 배포용 | 완성된 코드만 들어가는 메인 브랜치. 배포 시점마다 업데이트됨. | `master` |
+| `develop` | 개발용 | 각자 작업이 합쳐지는 통합 브랜치. 기능 테스트 후 master로 병합. | `develop` |
+| `feature/이슈번호-기능명` | 기능 개발용 | 새로운 기능 추가나 기능 단위 작업용 브랜치. | `feature/12-login`, `feature/18-dashboard` |
+| `fix/이슈번호-버그명` | 버그 수정용 | 기존 기능의 오류를 수정하는 브랜치. | `fix/25-login-error`, `fix/31-api-bug` |
+| `refactor/이슈번호-대상명` | 리팩토링용 | 코드 구조나 로직을 개선하는 브랜치 (기능 변화 없음). | `refactor/27-auth-logic`, `refactor/42-service-layer` |
+| `docs/이슈번호-문서명` | 문서 수정용 | README, 위키, 컨벤션 등 문서 관련 변경 작업. | `docs/10-readme`, `docs/19-convention` |
+| `style/이슈번호-대상명` | 스타일 변경용 | 코드 포맷팅, 공백, 세미콜론 등 기능과 무관한 스타일 변경. | `style/22-black-format`, `style/29-indent` |
+| `test/이슈번호-테스트명` | 테스트용 | 유닛테스트, 통합테스트 추가 및 수정용 브랜치. | `test/17-user-api`, `test/23-ai-model` |
+| `hotfix/이슈번호-긴급수정명` | 긴급 수정용 | 배포 후 발생한 심각한 오류나 긴급 수정 작업. | `hotfix/30-deploy-bug`, `hotfix/33-api-crash` |
+
+---
+
+### 🧩 브랜치 생성 예시
 
 ```bash
-feature/#1-login
-feature/#13-crawling
-feature/#42-database-model
+# 기능 개발 (로그인)
+git checkout -b feature/12-login
+
+# 버그 수정 (API 응답 오류)
+git checkout -b fix/25-api-response
+
+# 리팩토링 (인증 모듈)
+git checkout -b refactor/27-auth
+
+# 문서 수정 (README)
+git checkout -b docs/10-readme
 ```
 
-🔹 **규칙**
+---
 
-- 각자 기능을 `feature/이슈번호-기능명` 브랜치에서 개발
-- 완료 후 `develop`에 Pull Request
-- 최종 검증 후 `master`에 병합 (배포용)
+## 💡 네이밍 규칙 요약
+
+| 항목 | 규칙 |
+|------|------|
+| 기본 구조 | `{브랜치타입}/{이슈번호}-{작업명}` |
+| 구분자 | `/` → 브랜치 구분, `-` → 단어 구분 |
+| 이슈번호 | GitHub Issue 번호 사용 (없을 경우 생략 가능) |
+| 작업명 | 가능한 짧고 직관적으로 작성 (`login`, `user-api`, `readme`) |
+
+---
+
+### ⚠️ 주의 사항
+
+- 브랜치명에는 **띄어쓰기, 한글, 대문자, 특수문자**를 사용하지 않습니다.  
+  → `feature/12-login` ✅ / `Feature/Login` ❌  
+- 브랜치명은 짧고 명확하게 — 한눈에 목적이 드러나야 합니다.  
+- `#` 기호는 CLI 환경에서 escape 문자로 인식될 수 있으므로,  
+  브랜치명에는 `#12` 대신 **`12`만 사용하는 것을 권장**합니다.
+
+---
+
+### ✅ 예시 흐름 (이슈 연동까지)
+
+| 단계 | 예시 |
+|------|------|
+| Issue 생성 | #12 로그인 기능 구현 |
+| 브랜치 생성 | `feature/12-login` |
+| 작업 후 커밋 | `feat: 로그인 기능 구현 (Closes #12)` |
+| PR 생성 | base: develop, compare: feature/12-login |
+| Merge 완료 시 | Issue #12 자동 닫힘 ✅ |
 
 ---
 
