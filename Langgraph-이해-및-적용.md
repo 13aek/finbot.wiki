@@ -847,5 +847,475 @@ graph.add_node("calculate_sum", sum_aggregator)
 ```
 
 
+-----------
+
+# 엣지(Edge)
+- 실행 순서 정의 : LangGraph에서 노드 간의 연결을 나타낸다 (**단방향**)
+- 흐름 제어 :그래프의 실행 흐름을 결정하는 중요한 요소
+- 상태 전달 :엣지를 통해 한 노드에서 다음 노드로 상태가 전달
+- 병렬 실행: 여러 엣지가 동시에 활성화 가능
+> 조건부 엣지를 사용하여 특정 조건에 따라 다른 노드로 이동하거나, 루프를 만들어 반복적인 작업을 수행할 수 있다
+
+## 엣지 타입 개요
+
+```python
+# 1. 일반 엣지 (Normal Edge)
+graph.add_edge("node_a", "node_b")
+
+# 2. 시작 엣지 (Start Edge)
+graph.add_edge(START, "first_node")
+
+# 3. 종료 엣지 (End Edge)
+graph.add_edge("last_node", END)
+
+# 4. 조건부 엣지 (Conditional Edge)
+graph.add_conditional_edges(
+    "decision_node",
+    routing_function,
+    {
+        "option_a": "node_a",
+        "option_b": "node_b"
+    }
+)
+```
+
+### 조건부 엣지 예제
+
+- 조건부 엣지의 핵심은 `**라우팅 함수**`. 이 함수는 현재 상태를 분석하여 다음에 실행할 노드를 결정하는 로직을 담고 있다. Literal 타입을 사용하여 가능한 경로들을 명시적으로 정의함으로써 타입 안전성을 보장. 라우팅 함수는 단순한 값 비교부터 복잡한 알고리즘까지 다양한 형태로 구현될 수 있음
+- `Literal` : 변수가 가질 수 있는 값의 범위를 한정시킴. 조건문을 쓰지 않아도 변수의 범위를 명시적으로 정해줄 수 있음. 예제에서는 `high`, `medium`, `low`만 나오도록 했다
 
 
+```python
+from typing import Literal
+
+class ControlFlowState(TypedDict):
+    value: int
+    path_taken: str
+    result: str
+
+def evaluate(state: ControlFlowState) -> dict:
+    """값을 평가하는 노드"""
+    value = state["value"]
+
+    if value > 100:
+        path = "high"
+    elif value > 50:
+        path = "medium"
+    else:
+        path = "low"
+
+    return {
+        "path_taken": path,
+        "result": f"Value {value} is {path}"
+    }
+
+def handle_high(state: ControlFlowState) -> dict:
+    """높은 값 처리"""
+    return {"result": f"HIGH: Special handling for {state['value']}"}
+
+def handle_medium(state: ControlFlowState) -> dict:
+    """중간 값 처리"""
+    return {"result": f"MEDIUM: Standard handling for {state['value']}"}
+
+def handle_low(state: ControlFlowState) -> dict:
+    """낮은 값 처리"""
+    return {"result": f"LOW: Basic handling for {state['value']}"}
+
+# 라우팅 함수
+def route_by_value(state: ControlFlowState) -> Literal["high", "medium", "low"]:
+    """상태에 따라 경로 결정"""
+    return state["path_taken"]
+
+# 그래프 구성
+control_graph = StateGraph(ControlFlowState)
+control_graph.add_node("evaluate", evaluate)
+control_graph.add_node("handle_high", handle_high)
+control_graph.add_node("handle_medium", handle_medium)
+control_graph.add_node("handle_low", handle_low)
+
+# 조건부 엣지로 흐름 제어
+control_graph.add_edge(START, "evaluate")
+control_graph.add_conditional_edges(
+    "evaluate",
+    route_by_value,
+    {
+        "high": "handle_high",
+        "medium": "handle_medium",
+        "low": "handle_low"
+    }
+)
+control_graph.add_edge("handle_high", END)
+control_graph.add_edge("handle_medium", END)
+control_graph.add_edge("handle_low", END)
+```
+
+### 복잡한 조건부 엣지
+
+```python
+from typing import Union, List
+
+class ComplexRoutingState(TypedDict):
+    priority: int
+    data_size: int
+    processing_mode: str
+    routes_taken: list
+
+def initial_assessment(state: ComplexRoutingState) -> dict:
+    """초기 평가 및 라우팅 준비"""
+    # 복합 조건 평가
+    if state["priority"] >= 8 and state["data_size"] < 1000:
+        mode = "express"
+    elif state["priority"] >= 5 and state["data_size"] < 10000:
+        mode = "standard"
+    elif state["data_size"] > 100000:
+        mode = "batch"
+    else:
+        mode = "economy"
+
+    return {
+        "processing_mode": mode,
+        "routes_taken": ["assessment"]
+    }
+
+def express_processing(state: ComplexRoutingState) -> dict:
+    """고속 처리"""
+    return {
+        "routes_taken": state["routes_taken"] + ["express"],
+        "processing_mode": "express_complete"
+    }
+
+def standard_processing(state: ComplexRoutingState) -> dict:
+    """표준 처리"""
+    return {
+        "routes_taken": state["routes_taken"] + ["standard"],
+        "processing_mode": "standard_complete"
+    }
+
+def batch_processing(state: ComplexRoutingState) -> dict:
+    """배치 처리"""
+    return {
+        "routes_taken": state["routes_taken"] + ["batch"],
+        "processing_mode": "batch_complete"
+    }
+
+def economy_processing(state: ComplexRoutingState) -> dict:
+    """경제 처리"""
+    return {
+        "routes_taken": state["routes_taken"] + ["economy"],
+        "processing_mode": "economy_complete"
+    }
+
+# 복잡한 라우팅 로직
+def complex_router(state: ComplexRoutingState) -> Union[str, List[str]]:
+    """
+    복잡한 라우팅 로직
+    단일 노드 또는 여러 노드로 라우팅 가능
+    """
+    mode = state["processing_mode"]
+
+    # 단일 라우팅
+    if mode in ["express", "standard", "batch", "economy"]:
+        return mode
+
+    # 다중 라우팅 (병렬 실행)
+    if state["priority"] == 10:
+        return ["express", "standard"]  # 두 경로 모두 실행
+
+    # 기본값
+    return "economy"
+
+# 복잡한 라우팅 그래프
+complex_graph = StateGraph(ComplexRoutingState)
+complex_graph.add_node("assessment", initial_assessment)
+complex_graph.add_node("express", express_processing)
+complex_graph.add_node("standard", standard_processing)
+complex_graph.add_node("batch", batch_processing)
+complex_graph.add_node("economy", economy_processing)
+
+complex_graph.add_edge(START, "assessment")
+complex_graph.add_conditional_edges(
+    "assessment",
+    complex_router,
+    {
+        "express": "express",
+        "standard": "standard",
+        "batch": "batch",
+        "economy": "economy"
+    }
+)
+# 모든 처리 노드는 종료로
+for node in ["express", "standard", "batch", "economy"]:
+    complex_graph.add_edge(node, END)
+
+```
+
+## Command !
+- Command는 LangGraph에서 "다음에 어디로 갈지"와 "상태를 어떻게 바꿀지"를 한 번에 결정할 수 있는 혁신적인 기능으로, 기존 조건부 엣지의 한계를 뛰어넘어 더욱 유연한 워크플로우 제어를 가능하게 함
+- 전통적인 방식에서는 라우팅 결정과 상태 업데이트가 별도의 단계로 분리되어 있어 중간 상태의 불일치나 복잡한 동기화 문제가 발생
+- Command는 이 두 작업을 하나의 원자적 연산으로 통합하여 데이터 일관성을 보장하고 시스템의 안정성을 크게 향상
+
+##### Command의 핵심 기능
+
+- `goto`: 다음에 실행할 노드 지정
+- `update`: 상태 업데이
+
+```python
+from typing import Literal
+from langgraph.graph import StateGraph, START, END
+from langgraph.types import Command
+from typing import TypedDict
+
+class OrderState(TypedDict):
+    customer_name: str
+    item: str
+    quantity: int
+    price: float
+    status: str
+    messages: list
+
+def check_inventory(state: OrderState) -> Command[Literal["process_payment", "out_of_stock", END]]:
+    """재고 확인 후 다음 단계 결정"""
+    item = state["item"]
+    quantity = state["quantity"]
+
+    # 간단한 재고 확인 (실제로는 DB 조회)
+    available_stock = {"사과": 10, "바나나": 5, "오렌지": 0}
+    stock = available_stock.get(item, 0)
+
+    if stock >= quantity:
+        # 재고 충분 - 결제 처리로 이동
+        return Command(
+            goto="process_payment",
+            update={
+                "status": "재고 확인 완료",
+                "messages": state["messages"] + [f"{item} {quantity}개 재고 확인됨"]
+            }
+        )
+    else:
+        # 재고 부족 - 품절 처리로 이동
+        return Command(
+            goto="out_of_stock",
+            update={
+                "status": "재고 부족",
+                "messages": state["messages"] + [f"{item} 재고 부족 (요청: {quantity}개, 보유: {stock}개)"]
+            }
+        )
+
+def process_payment(state: OrderState) -> Command[Literal["send_confirmation", END]]:
+    """결제 처리"""
+    total_price = state["quantity"] * state["price"]
+
+    return Command(
+        goto="send_confirmation",
+        update={
+            "status": "결제 완료",
+            "messages": state["messages"] + [f"결제 완료: {total_price}원"]
+        }
+    )
+
+def out_of_stock(state: OrderState) -> Command[Literal[END]]:
+    """품절 처리"""
+    return Command(
+        goto=END,
+        update={
+            "status": "주문 취소됨",
+            "messages": state["messages"] + ["죄송합니다. 품절로 인해 주문이 취소되었습니다."]
+        }
+    )
+
+def send_confirmation(state: OrderState) -> Command[Literal[END]]:
+    """주문 확인 메시지 발송"""
+    customer = state["customer_name"]
+
+    return Command(
+        goto=END,
+        update={
+            "status": "주문 완료",
+            "messages": state["messages"] + [f"{customer}님께 주문 확인 메시지를 발송했습니다."]
+        }
+    )
+
+# 쇼핑몰 주문 처리 그래프
+order_graph = StateGraph(OrderState)
+order_graph.add_node("check_inventory", check_inventory)
+order_graph.add_node("process_payment", process_payment)
+order_graph.add_node("out_of_stock", out_of_stock)
+order_graph.add_node("send_confirmation", send_confirmation)
+
+order_graph.add_edge(START, "check_inventory")
+order_app = order_graph.compile()
+
+```
+
+- `Command(goto="process_payment", update={...})`로 "결제 처리로 가면서 동시에 상태 메시지 업데이트"를 한 번에 수행
+- 각 단계마다 사용자에게 보여줄 메시지를 업데이트하여 진행 상황을 추적할 수 있음
+
+
+## 조건부 엣지 vs Command 비교
+
+```python
+class StudentState(TypedDict):
+    name: str
+    score: int
+    grade: str
+    feedback: str
+    retry_count: int
+
+# 조건부 엣지 방식
+def evaluate_score_traditional(state: StudentState) -> dict:
+    """전통적인 방식 - 점수만 평가"""
+    score = state["score"]
+
+    if score >= 90:
+        grade = "A"
+    elif score >= 80:
+        grade = "B"
+    elif score >= 70:
+        grade = "C"
+    else:
+        grade = "F"
+
+    return {"grade": grade}
+
+def route_by_grade(state: StudentState) -> Literal["excellent", "good", "average", "need_help"]:
+    """조건부 엣지용 라우터"""
+    grade = state["grade"]
+    if grade == "A":
+        return "excellent"
+    elif grade == "B":
+        return "good"
+    elif grade == "C":
+        return "average"
+    else:
+        return "need_help"
+
+# Command 방식
+def evaluate_score_smart(state: StudentState) -> Command[Literal["excellent", "good", "average", "need_help", END]]:
+    """Command 방식 - 평가와 동시에 피드백까지 생성"""
+    score = state["score"]
+    name = state["name"]
+    retry_count = state.get("retry_count", 0)
+
+    if score >= 90:
+        return Command(
+            goto="excellent",
+            update={
+                "grade": "A",
+                "feedback": f"{name}님, 훌륭합니다! {score}점은 정말 대단해요!",
+                "retry_count": 0  # 성공하면 재시도 카운트 리셋
+            }
+        )
+    elif score >= 80:
+        return Command(
+            goto="good",
+            update={
+                "grade": "B",
+                "feedback": f"{name}님, 잘했어요! {score}점이네요.",
+                "retry_count": 0
+            }
+        )
+    elif score >= 70:
+        return Command(
+            goto="average",
+            update={
+                "grade": "C",
+                "feedback": f"{name}님, 괜찮아요. {score}점입니다.",
+                "retry_count": retry_count
+            }
+        )
+    else:
+        # F학점이면서 재시도가 3번 미만이면 재도전 기회 제공
+        if retry_count < 3:
+            return Command(
+                goto="need_help",
+                update={
+                    "grade": "F",
+                    "feedback": f"{name}님, 다시 도전해보세요! (재시도 {retry_count + 1}/3)",
+                    "retry_count": retry_count + 1
+                }
+            )
+        else:
+            return Command(
+                goto=END,
+                update={
+                    "grade": "F",
+                    "feedback": f"{name}님, 추가 도움이 필요해 보입니다. 선생님과 상담하세요.",
+                    "retry_count": retry_count
+                }
+            )
+
+def excellent_handler(state: StudentState) -> dict:
+    """우수 학생 처리"""
+    return {"feedback": state["feedback"] + " 상장을 받으세요!"}
+
+def need_help_handler(state: StudentState) -> Command[Literal["evaluate_score_smart", END]]:
+    """도움이 필요한 학생 처리"""
+    retry_count = state["retry_count"]
+
+    if retry_count < 3:
+        return Command(
+            goto="evaluate_score_smart",
+            update={
+                "score": state["score"] + 10,  # 도움을 받아 점수 향상
+                "feedback": state["feedback"] + " 추가 공부 후 재시험!"
+            }
+        )
+    else:
+        return Command(goto=END, update={})
+
+```
+
+- 조건부 엣지 방식: 단계가 나뉘어져 있어 단순하지만, 여러 함수를 거쳐야 합니다.
+- Command 방식: 평가와 피드백 생성, 재시도 로직을 한 번에 처리할 수 있어 더 효율적입니다.
+
+## 언제 Command를 사용할까?
+#### Command를 사용하면 좋은 경우:
+- 다음 단계로 가면서 동시에 여러 상태를 업데이트해야 할 때
+- 재시도나 복구 로직이 복잡한 경우
+- 동적으로 조건을 판단하여 다른 경로로 보내야 할 때
+- 비즈니스 로직이 복잡하고 여러 요소를 동시에 고려해야 할 때
+
+#### 조건부 엣지를 사용하면 좋은 경우:
+
+- 간단한 분기만 필요한 경우
+- 라우팅 로직과 비즈니스 로직을 명확히 분리하고 싶은 경우
+- 여러 노드로 병렬 실행이 필요한 경우
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+참고 사이트 : [Langgraph 가이드북](https://wikidocs.net/book/16723)
