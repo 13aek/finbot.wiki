@@ -19,6 +19,9 @@
 git checkout develop
 git pull origin develop
 
+# git branch 업데이트 하는 방법 (다른 브랜치가 로컬에서 보이지 않는다면 해주세요)
+git fetch origin
+
 # 1. 새로운 브랜치 생성
 git checkout -b feature/이슈번호-기능명
 
