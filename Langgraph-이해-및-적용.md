@@ -1281,6 +1281,183 @@ def need_help_handler(state: StudentState) -> Command[Literal["evaluate_score_sm
 - 라우팅 로직과 비즈니스 로직을 명확히 분리하고 싶은 경우
 - 여러 노드로 병렬 실행이 필요한 경우
 
+-------------------------
+
+
+# 그래프 컴파일 및 실행
+
+### 주요 과정 요약
+- 상태 기반 계산: LangGraph는 상태를 중심으로 동작한다. 각 노드는 현재 상태를 입력으로 받아 새로운 상태를 출력한다.
+
+- 그래프 구조: 노드와 엣지로 구성된 그래프 구조를 통해 복잡한 워크플로우를 모델링할 수 있다.
+
+- 컴파일 과정: 컴파일은 정의된 그래프를 효율적으로 실행할 수 있는 형태로 변환. 이 과정에서 그래프의 일관성 검사도 이루어 짐.
+
+- 실행 흐름: 그래프 실행은 초기 상태에서 시작하여 정의된 노드들을 순차적으로 처리하며, 각 노드는 상태를 업데이트.
+
+
+## 1. 동기 실행 (invoke)
+
+### 1.1 기본 실행
+
+```python
+result = app.invoke({
+    "input_data": "Hello LangGraph",
+    "processing_stage": "initial",
+})
+print(f"최종 상태: {result}")
+print(f"처리 단계: {result['processing_stage']}")
+print(f"결과: {result['results']}")
+
+```
+
+### 1.2 매개변수 활용
+```python
+config = {
+    "configurable": {
+        "model_name": "gpt-4",        # 사용할 LLM 모델 지정
+        "temperature": 0.7,           # 모델의 창의성 수준 조절
+        "thread_id": "user_123"       # 세션 식별자
+    }
+}
+result_with_config = app.invoke(
+    {"counter": 0, "messages": []},
+    config=config
+)
+```
+
+### 1.3 재귀 제한 설정
+```python
+result_with_limit = app.invoke(
+    {"counter": 0},
+    {"recursion_limit": 10}  # 최대 10회 슈퍼스텝으로 제한
+)
+```
+
+
+## 2. 스트리밍 실행(stream)
+
+### 2.1 기본 스트리밍
+
+```python
+for chunk in app.stream({"counter": 0, "messages": []}):
+    print(f"청크: {chunk}")
+    # 각 노드 실행 완료 시마다 결과 수신
+```
+
+### 2.2 스트림 모드별 관찰 방식
+
+```python
+for state in app.stream(
+    {"counter": 0, "messages": []},
+    stream_mode="values"
+):
+    print(f"현재 상태: {state}")
+
+
+for update in app.stream(
+    {"counter": 0, "messages": []},
+    stream_mode="updates"
+):
+    print(f"업데이트: {update}")
+```
+`stream_mode="values"
+- `stream_mode="values"`는 각 노드 실행 후의 전체 그래프 상태를 반환 
+- 상태의 완전한 스냅샷을 제공하여 디버깅과 모니터링에 적합 
+- 각 단계에서 그래프의 전체적인 변화를 추적할 수 있다.
+`stream_mode="updates"
+- `stream_mode="updates"`는 각 노드가 상태에 추가한 변경사항만을 반환
+- 네트워크 대역폭을 절약하고 처리 오버헤드를 최소화
+- 차분 업데이트 방식으로 효율적인 상태 동기화를 지원
+
+## 3. 비동기 실행: 동시성 구현
+
+### 3.1 비동기 노드 정의
+```python
+import asyncio
+
+async def async_execution():
+    """비동기 그래프 실행 데모"""
+
+    # 비동기 노드 정의
+    async def async_node(state: MyState) -> dict:
+        await asyncio.sleep(0.1)  # I/O 작업 시뮬레이션
+        return {"counter": state["counter"] + 1}
+
+    # 그래프 구성
+    async_graph = StateGraph(MyState)
+    async_graph.add_node("async_node", async_node)
+    async_graph.add_edge(START, "async_node")
+    async_graph.add_edge("async_node", END)
+
+    # 컴파일
+    async_app = async_graph.compile()
+```
+
+- `async def`로 정의된 노드는 코루틴 객체를 반환하여 비동기 실행을 지원
+- `await asyncio.sleep(0.1)`은 실제 I/O 작업을 대체하는 시뮬레이션으로, 이 시간 동안 다른 작업이 실행될 수 있다
+- 비동기 노드는 동기 노드와 동일한 인터페이스를 유지하여 호환성을 보장
+
+### 3.2 단일 비동기 실행
+
+```python
+    # 비동기 실행
+    result = await async_app.ainvoke({"counter": 0})
+    print(f"비동기 실행 결과: {result}")
+```
+
+- `ainvoke()`는 `invoke()`의 비동기 버전으로 코루틴을 반환
+- `await` 키워드는 현재 코루틴을 일시 중단하지만 이벤트 루프는 계속 실행
+- 단일 스레드에서 협력적 멀티태스킹을 통해 높은 동시성을 달성
+
+### 3.3 병렬 실행
+```python
+    # 다중 그래프 병렬 실행
+    results = await asyncio.gather(
+        async_app.ainvoke({"counter": 0}),
+        async_app.ainvoke({"counter": 10}),
+        async_app.ainvoke({"counter": 20})
+    )
+    print(f"병렬 실행 결과: {results}")
+
+# 실행
+asyncio.run(async_execution())
+```
+
+- `asyncio.gather()`는 여러 코루틴을 동시에 실행하여 전체 처리 시간을 단축
+- 각 `ainvoke()` 호출은 독립적인 상태를 가지므로 서로 간섭하지 않는다
+- 결과는 입력 순서대로 반환되지만, 실제 완료 순서는 각 작업의 처리 시간에 따라 달라집니다.
+- `asyncio.run()`은 이벤트 루프를 생성하고 관리하는 진입점
+
+
+## 4. 실행 방법별 특성 비교
+### 4.1 성능 특성
+- invoke: 순차 실행으로 예측 가능한 성능, 단순한 디버깅
+- stream: 실시간 응답성 확보, 약간의 오버헤드 발생
+- async: I/O 집약적 작업에서 뛰어난 처리량, 복잡한 에러 처리 필요
+### 4.2 메모리 사용 패턴
+- invoke: 전체 상태를 메모리에 보관하는 버퍼링 방식
+- stream: 부분적 상태만 유지하는 효율적 메모리 사용
+- async: 코루틴 스택 최적화를 통한 낮은 메모리 오버헤드
+## 5. 적용 시나리오별 권장사항
+### 5.1 실행 방법 선택 기준
+#### invoke 권장 사용 사례:
+
+- 배치 처리 시스템의 완전한 결과 처리
+- 단순한 API 엔드포인트의 요청-응답 패턴
+- 개발 및 테스트 환경에서의 디버깅 작업
+
+#### stream 권장 사용 사례:
+
+- 웹 인터페이스의 실시간 사용자 피드백
+- 장시간 실행 작업의 진행 상황 모니터링
+- 대화형 AI 시스템의 점진적 응답 생성
+
+#### async 권장 사용 사례:
+
+- 높은 동시성이 요구되는 서버 환경
+- 외부 API 호출이 많은 I/O 집약적 워크플로우
+- 마이크로서비스 아키텍처의 비동기 통신
 
 
 
@@ -1307,15 +1484,6 @@ def need_help_handler(state: StudentState) -> Command[Literal["evaluate_score_sm
 
 
 
-
-
-
-
-
-
-
-
-
-
-
+-------------------------
 참고 사이트 : [Langgraph 가이드북](https://wikidocs.net/book/16723)
+-------------------------
