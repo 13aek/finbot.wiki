@@ -153,9 +153,9 @@ processing_log: Annotated[List[str], add]
 
 > > Annotated는 Python 3.9에서 도입된 타입 힌팅 기능
 
-첫 번째 인자: 실제 타입 (List[str])
-두 번째 인자: 메타데이터 (여기서는 리듀서 함수 add)
-LangGraph는 이 메타데이터를 읽어서 상태 업데이트 방식을 결정
+- 첫 번째 인자: 실제 타입 (List[str])
+- 두 번째 인자: 메타데이터 (여기서는 리듀서 함수 add)
+- LangGraph는 이 메타데이터를 읽어서 상태 업데이트 방식을 결정
 
 ##### operator.add 함수의 동작 및 실제 적용 예시
 
