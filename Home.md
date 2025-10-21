@@ -1,7 +1,7 @@
 # Welcome to the FINBOT WIKI!
 <br>
 
-# 📚 프로젝트 위키 (Project Wiki)
+# 프로젝트 위키 (Project Wiki)
 
 > 이 공간은 프로젝트의 공식 문서 저장소입니다.
 > 
@@ -11,29 +11,28 @@
 
 <br>
 
-## 🧭 Wiki 운영 원칙
+## Wiki 운영 원칙
 
-- ✅ **Wiki에는 완성된 문서만 업로드합니다.**
+- **Wiki에는 완성된 문서만 업로드합니다.**
     - 예: 기획서, 기능 명세서, 아키텍처 설계, 컨벤션 문서, ERD, API 문서 등
-- 🧩 **아직 논의 중이거나 정리 중인 내용은 Discussions에 먼저 공유합니다.**
+- **아직 논의 중이거나 정리 중인 내용은 Discussions에 먼저 공유합니다.**
     - 예: 아이디어 회의, 학습 정리, 실험 기록, 미완성 초안 등
-- 🗂️ **회의록, 개인 일지, 스프린트 회고 등은 Wiki가 아닌 Discussions 또는 Notion에 정리합니다.**
+- **회의록, 개인 일지, 스프린트 회고 등은 Wiki가 아닌 Discussions 또는 Notion에 정리합니다.**
 <br>
 
-## 📄 주요 문서 항목 예시
+## 주요 문서 항목 예시
 
 | 구분 | 문서명 | 설명 |
 | --- | --- | --- |
-| 🧭 프로젝트 개요 | `Project Overview` | 프로젝트 목적, 목표, 팀 구성 |
-| ⚙️ 기능 명세서 | `Function Specification` | 각 기능 정의 및 담당자 |
-| 🧱 시스템 설계 | `System Architecture` | 전체 구조, 기술 스택, 데이터 흐름 |
-| 🧩 데이터 구조 | `ERD & API Docs` | 데이터베이스, API 명세 |
-| 🎨 컨벤션 문서 | `Git & Code Convention` | 협업 규칙 및 코드 스타일 |
-| 🚀 배포 가이드 | `Deployment Guide` | 실행 방법, 환경 설정, 배포 과정 |
+| 명세서 | `Specification` | {설명 작성 필요} |
+| 시스템 설계 | `System Architecture` | 전체 구조, 기술 스택, 데이터 흐름 |
+| 데이터 구조 | `ERD & API Docs` | 데이터베이스, API 명세 |
+| 컨벤션 문서 | `Git & Code Convention` | 협업 규칙 및 코드 스타일 |
+| 배포 가이드 | `Deployment Guide` | 실행 방법, 환경 설정, 배포 과정 |
 
 <br>
 
-## 💬 Discussions와의 구분
+## Discussions와의 구분
 
 | 구분 | 목적 | 예시 |
 | --- | --- | --- |
@@ -42,7 +41,7 @@
 
 <br>
 
-> 🗒️ 정리 원칙
+> 정리 원칙
 > 
 > - **Discussions → Wiki 순서**로 정리됩니다.
 > - 논의가 충분히 이루어진 내용은 Wiki에 “최종 문서”로 편입합니다.
