@@ -1,7 +1,5 @@
-# Welcome to the FINBOT WIKI!
-<br>
+# 🎈 FINBOT WIKI 🎈
 
-# 프로젝트 위키 (Project Wiki)
 
 > 이 공간은 프로젝트의 공식 문서 저장소입니다.
 > 
