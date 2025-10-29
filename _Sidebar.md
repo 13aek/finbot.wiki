@@ -12,6 +12,7 @@
 <h2>⚙️ Guide</h2>
   <ul>
     <li><a href="Git-Collaboration-Guide">Git Guide (협업)</a></li>
+    <li><a href="Git-Review-Guide">PR & Review Guide</a></li>
   </ul>
 
 <h2>🧱 Convention </h2>
