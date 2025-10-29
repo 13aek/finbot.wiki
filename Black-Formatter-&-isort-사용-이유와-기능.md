@@ -1,4 +1,4 @@
-## 1️⃣ Black Formatter란?
+## ✅ 1. Black Formatter란?
 
 > Black은 Python 공식 스타일 가이드(PEP8) 에 따라
 > 
@@ -43,7 +43,7 @@
 
 ---
 
-## 2️⃣ isort란?
+## ✅ 2. isort란?
 
 > isort는 import 구문을 자동 정렬해주는 Python 도구입니다.
 > 
