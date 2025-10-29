@@ -1,64 +1,35 @@
-<h2><a href="https://github.com/13aek/finbot/wiki">Home</a></h2>
+# 📚 FinBot Wiki
 
-<h3>🧭 Project Overview</h3>
+---
 
-<h3>⚙️ Function Specification</h3>
+## 🧩 기능·데이터 명세
+- [Specification & Data Design](Specification-&-Data-Design)  
+  > 프로젝트 요구사항, 기능 정의, ERD, 주요 API 명세 통합
 
-<h3>🧱 System Architecture</h3>
+## 🏗 시스템 설계
+- [System Architecture](System-Architecture)  
+  > 전체 서비스 구조, 기술 스택, 데이터/요청 흐름, 모듈 간 관계
 
-<h3>🧩 ERD & API Docs</h3>
+---
 
-<h3>🎨 Git & Code Convention</h3>
+## ⚙️ 가이드
+- [Development & Deployment Guide](Development-&-Deployment-Guide)  
+  > 개발 환경 설정, 실행 및 테스트 방법, 브랜치 전략, 배포 절차
 
-<details>
-    <summary><a href="https://github.com/13aek/finbot/wiki/Black-Formatter-&-isort-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0%EC%99%80-%EA%B8%B0%EB%8A%A5">Black Formatter & isort 사용 이유와 기능</a></summary>
-    <ul>
-        <li><a href="https://github.com/13aek/finbot/wiki/Black-Formatter-&-isort-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0%EC%99%80-%EA%B8%B0%EB%8A%A5#-1%EF%B8%8F%E2%83%A3-black-formatter%EB%9E%80">Black Formatter란?</a></li>
-        <li><a href="https://github.com/13aek/finbot/wiki/Black-Formatter-&-isort-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0%EC%99%80-%EA%B8%B0%EB%8A%A5#-2%EF%B8%8F%E2%83%A3-isort%EB%9E%80">isort란?</a></li>
-        <li><a href="https://github.com/13aek/finbot/wiki/Black-Formatter-&-isort-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0%EC%99%80-%EA%B8%B0%EB%8A%A5#-black-vs-isort-%EB%B9%84%EA%B5%90-%EC%A0%95%EB%A6%AC">Black vs isort 비교 정리</a></li>
-        <li><a href="https://github.com/13aek/finbot/wiki/Black-Formatter-&-isort-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0%EC%99%80-%EA%B8%B0%EB%8A%A5#-%ED%95%A8%EA%BB%98-%EC%82%AC%EC%9A%A9%ED%95%98%EB%A9%B4-%EC%A2%8B%EC%9D%80-%EC%9D%B4%EC%A7%80">함께 사용하면 좋은 이유</a></li>
-    </ul>
-</details>
+## 🧱 컨벤션
+- [Git & Code Convention](Git-&-Code-Convention)  
+  > Git 브랜치/커밋 규칙, 코드 스타일, PR·이슈 템플릿 작성 방식
 
-<details>
-    <summary><a href="https://github.com/13aek/finbot/wiki/Code-Convention">Code Convention</a></summary>
-    <ul>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-    </ul>
-</details>
+---
 
-<details>
-    <summary><a href="https://github.com/13aek/finbot/wiki/Git-Convention">Git Convention</a></summary>
-    <ul>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-    </ul>
-</details>
+## 🧠 지식 공유
+- [Learning & Research Summary](Learning-&-Research-Summary)  
+  > Discussion에 정리된 학습 내용·리서치 결과 통합 요약
 
-<details>
-    <summary><a href="https://github.com/13aek/finbot/wiki/Git-%ED%98%91%EC%97%85-Guide">Git 협업 Guide</a></summary>
-    <ul>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-    </ul>
-</details>
+## 🛠 운영 문서
+- [Maintenance & Troubleshooting](Maintenance-&-Troubleshooting)  
+  > 배포 이후 서버 운영, 오류 대응, 로그 관리, 버전 이력
 
-<details>
-    <summary><a href="https://github.com/13aek/finbot/wiki/GitHub-Convention">GitHub Convention</a></summary>
-    <ul>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-        <li><a href=""></a></li>
-    </ul>
-</details>
+---
 
-<h3>🚀 Deployment Guide</h3>
+📄 [🏠 Home](Home)
