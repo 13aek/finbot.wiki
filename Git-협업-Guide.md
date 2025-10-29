@@ -1,6 +1,6 @@
 # Git 협업 Flow
 
-# 🧭 Team Workflow Guide
+# Team Workflow Guide
 
 > 이 문서는 팀원들이 공통된 방식으로 Git을 사용하도록 정리한
 > 
@@ -46,7 +46,7 @@ git push origin --delete feature/이슈번호-기능명
 
 ---
 
-## 1️⃣ 브랜치 구조 (Branch Strategy)
+## ✅ 1. 브랜치 구조 (Branch Strategy)
 
 | 브랜치 | 용도 | 설명 |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ git push origin --delete feature/이슈번호-기능명
 
 ---
 
-## 2️⃣ 작업 시작 전 — develop 최신화 (필수 단계)
+## ✅ 2. 작업 시작 전 — develop 최신화 (필수 단계)
 
 ```bash
 # develop 브랜치로 이동
@@ -73,7 +73,7 @@ git pull origin develop
 
 ```
 
-### 💡 왜 develop으로 이동하고 최신화를 해야 할까?
+### 왜 develop으로 이동하고 최신화를 해야 할까?
 
 1. **항상 최신 코드 기반으로 작업하기 위해**
     - 다른 팀원이 merge한 최신 코드가 `develop`에 반영되어 있기 때문에,
@@ -99,7 +99,7 @@ git pull origin develop
         각자의 작업이 같은 기반에서 진행되므로 병합 시 예측이 쉬워집니다.
         
 
-> ✅ 정리하자면,
+> 정리하자면,
 > 
 > 
 > “`develop`은 팀 전체의 현재 개발 상태를 대표하는 브랜치이며,
@@ -109,7 +109,7 @@ git pull origin develop
 
 ---
 
-## 3️⃣ 새로운 기능 브랜치 생성
+## ✅ 3. 새로운 기능 브랜치 생성
 
 ```bash
 git checkout -b feature/이슈번호-기능명
@@ -131,7 +131,7 @@ git checkout -b feature/1-login
 
 ---
 
-## 4️⃣ 코드 작업 및 커밋
+## ✅ 4. 코드 작업 및 커밋
 
 ```bash
 git add .
@@ -149,7 +149,7 @@ git commit -m "feat: 로그인 기능 구현"
 
 ---
 
-## 5️⃣ 작업 브랜치 원격에 Push
+## ✅ 5. 작업 브랜치 원격에 Push
 
 ```bash
 git push origin feature/1-login
@@ -164,15 +164,15 @@ git push origin feature/1-login
 
 ---
 
-## 6️⃣ Pull Request (PR) 생성 및 merge
+## ✅ 6. Pull Request (PR) 생성 및 merge
 
-1️⃣ GitHub에서 “Compare & Pull Request” 클릭
+1. GitHub에서 “Compare & Pull Request” 클릭
 
-2️⃣ `base: develop`, `compare: feature/login` 선택
+2. `base: develop`, `compare: feature/login` 선택
 
-3️⃣ 변경사항 및 설명 작성
+3. 변경사항 및 설명 작성
 
-4️⃣ 팀원 리뷰 후 “Merge Pull Request” 클릭
+4. 팀원 리뷰 후 “Merge Pull Request” 클릭
 
 > ⚠️ develop에는 직접 push하지 말고
 > 
@@ -182,7 +182,7 @@ git push origin feature/1-login
 
 ---
 
-## 7️⃣ merge 후 develop 최신화
+## ✅ 7. merge 후 develop 최신화
 
 > 팀원이 병합을 완료하면,
 > 
@@ -201,7 +201,7 @@ git pull origin develop
 
 ---
 
-## 8️⃣ 병합 완료 후 브랜치 정리
+## ✅ 8. 병합 완료 후 브랜치 정리
 
 ```bash
 # 로컬 브랜치 삭제
@@ -217,7 +217,7 @@ git push origin --delete feature/1-login
 
 ---
 
-## 🧠 핵심 요약
+## 핵심 요약
 
 | 단계 | 설명 |
 | --- | --- |
