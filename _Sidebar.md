@@ -6,7 +6,11 @@
 
 <h2>📑 Project </h2>
 <ul>
-  <li>추가 예정..</li>
+  <li>
+    <a href="https://docs.google.com/spreadsheets/d/1PMK9nrJ3N3j793adXw2Q5eaQKRwdg_aX2TSQwUUJtMk/edit?usp=sharing">
+    기능명세서
+    </a>
+  </li>
 </ul>
 
 <h2>⚙️ Guide</h2>
