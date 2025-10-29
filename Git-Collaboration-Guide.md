@@ -38,15 +38,18 @@ git push origin feature/이슈번호-기능명
 git checkout develop
 git pull origin develop
 
-# 6. 불필요한 브랜치 삭제
+# 6. 불필요한 브랜치 삭제 (권장)
 git branch -d feature/이슈번호-기능명
 git push origin --delete feature/이슈번호-기능명
+
+# 6.1 브랜치를 강제 삭제하고 싶을때 (주의)
+# 강제 삭제 명령어라 로컬에서 작업 중이던 커밋이 사라질 수 있음 (되돌리기 어려움)
+git branch -D feature/이슈번호-기능명
 
 ```
 
 ---
-
-## ✅ 1. 브랜치 구조 (Branch Strategy)
+## 1. 브랜치 구조 (Branch Strategy)
 
 | 브랜치 | 용도 | 설명 |
 | --- | --- | --- |
@@ -62,7 +65,7 @@ git push origin --delete feature/이슈번호-기능명
 
 ---
 
-## ✅ 2. 작업 시작 전 — develop 최신화 (필수 단계)
+## 2. 작업 시작 전 — develop 최신화 (필수 단계)
 
 ```bash
 # develop 브랜치로 이동
@@ -109,7 +112,7 @@ git pull origin develop
 
 ---
 
-## ✅ 3. 새로운 기능 브랜치 생성
+## 3. 새로운 기능 브랜치 생성
 
 ```bash
 git checkout -b feature/이슈번호-기능명
@@ -131,7 +134,7 @@ git checkout -b feature/1-login
 
 ---
 
-## ✅ 4. 코드 작업 및 커밋
+## 4. 코드 작업 및 커밋
 
 ```bash
 git add .
@@ -149,7 +152,7 @@ git commit -m "feat: 로그인 기능 구현"
 
 ---
 
-## ✅ 5. 작업 브랜치 원격에 Push
+## 5. 작업 브랜치 원격에 Push
 
 ```bash
 git push origin feature/1-login
@@ -164,7 +167,7 @@ git push origin feature/1-login
 
 ---
 
-## ✅ 6. Pull Request (PR) 생성 및 merge
+## 6. Pull Request (PR) 생성 및 merge
 
 1. GitHub에서 “Compare & Pull Request” 클릭
 
@@ -182,7 +185,7 @@ git push origin feature/1-login
 
 ---
 
-## ✅ 7. merge 후 develop 최신화
+## 7. merge 후 develop 최신화
 
 > 팀원이 병합을 완료하면,
 > 
@@ -201,7 +204,7 @@ git pull origin develop
 
 ---
 
-## ✅ 8. 병합 완료 후 브랜치 정리
+## 8. 병합 완료 후 브랜치 정리
 
 ```bash
 # 로컬 브랜치 삭제
