@@ -174,7 +174,7 @@ def calculate_total(price, tax):
 
 ---
 
-## ☑️ 요약 표
+## ✅ 요약 표
 
 | 항목 | 규칙 |
 | --- | --- |
