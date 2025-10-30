@@ -8,30 +8,30 @@ Javascript 를 다뤄 보았다면 async / await 에 익숙할 텐데요,
 def 키워드로 선언하는 모든 함수는 파이썬에서 기본적으로 동기 방식으로 동작한다고 생각하시면 됩니다.
 
 예를 들어, 다음과 같이 선언된 함수는 동기 함수입니다.
-```
+```python
 def do_sync():
     pass
 ```
 
 기존 def 키워드 앞에 `async` 키워드까지 붙이면 이 함수는 비동기 처리되며, 이러한 비동기 함수를 파이썬에서는 코루틴(coroutine)이라고도 부릅니다.
-```
+```python
 async def do_async():
     pass
 ```
 이러한 비동기 함수는 일반 동기 함수가 호출하듯이 호출하면 coroutine 객체가 리턴됩니다.
-```
+```python
 do_async() # <coroutine object do_async at 0x1038de710>
 ```
 
 따라서 비동기 함수는 일반적으로 `async` 로 선언된 다른 비동기 함수 내에서 `await` 키워드를 붙여서 호출해야 합니다.
 (await 는 비동기 함수나 코루틴의 실행을 일시 중단하고 다른 작업을 처리할 수 있도록 합니다.)
-```
+```python
 async def main_async():
     await do_async()
 ```
 
 `async` 로 선언되지 않은 일반 동기 함수 내에서 비동기 함수를 호출하려면 `asyncio.run` 을 이용합니다.
-```
+```python
 asyncio.run(main_async())
 ```
 
@@ -51,7 +51,7 @@ asyncio.run(main_async())
 
 ### 비동기를 적용하지 않은 경우
 `find_users_sync(n)` 함수가 순차적으로 실행됩니다.
-```
+```python
 import time
 
 def find_users_sync(n):
@@ -72,7 +72,7 @@ if __name__ == '__main__':
     process_sync()
 ```
 #### 실행결과
-```
+```python
 3명 중 1번 째 사용자 조회 중 ...
 3명 중 2번 째 사용자 조회 중 ...
 3명 중 3번 째 사용자 조회 중 ...
@@ -91,7 +91,7 @@ if __name__ == '__main__':
     - 고수준 asyncio.create_task() 함수를 사용하거나
     - 저수준 loop.create_task() 나 ensure_future() 함수를 사용하도록 권고하고 있습니다.
 
-```
+```python
 import time
 import asyncio
 
@@ -132,7 +132,7 @@ if __name__ == '__main__':
 (async 로 선언되지 않은 일반 동기 함수, 즉 메인 함수 내에서 비동기 함수를 호출하기 위해.)
 
 #### 실행 결과
-```
+```python
 3명 중 1번 째 사용자 조회 중 ...
 2명 중 1번 째 사용자 조회 중 ...
 1명 중 1번 째 사용자 조회 중 ...
