@@ -42,7 +42,7 @@
   AI
   </summary>
     <ul>
-      <li><a href="https://github.com/13aek/finbot/wiki/Langgraph">Langgraph 이해 및 적용</a></li>
+      <li><a href="Langgraph">Langgraph 이해 및 적용</a></li>
       <li><a href="https://github.com/13aek/finbot/wiki/Python-Asynchronous-Programming">파이썬 비동기 프로그래밍</a></li>
     </ul>
 </details>
