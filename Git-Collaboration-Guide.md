@@ -69,7 +69,7 @@ git branch -D feature/이슈번호-기능명
 
 ```bash
 # develop 브랜치로 이동
-git checkout develop
+git switch develop
 
 # 원격 develop 최신 코드 가져오기
 git pull origin develop
@@ -115,14 +115,14 @@ git pull origin develop
 ## 3. 새로운 기능 브랜치 생성
 
 ```bash
-git checkout -b feature/이슈번호-기능명
+git switch -c feature/이슈번호-기능명
 
 ```
 
 예시:
 
 ```bash
-git checkout -b feature/1-login
+git switch -c feature/1-login
 
 ```
 
@@ -194,7 +194,7 @@ git push origin feature/1-login
 > 
 
 ```bash
-git checkout develop
+git switch develop
 git pull origin develop
 
 ```
