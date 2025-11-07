@@ -31,7 +31,7 @@
 <h2>🧠 Research & Learning </h2>
 <details>
   <summary>
-    Tech Library
+    Library
   </summary>
     <ul>
       <li><a href="https://github.com/13aek/finbot/wiki/Black-Formatter-&-isort">Black Formatter & isort 사용 이유와 기능</a></li>
