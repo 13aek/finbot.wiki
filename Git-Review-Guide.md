@@ -16,14 +16,14 @@ git fetch origin
 git branch -a
 
 # 3. 테스트용 브랜치 생성 및 이동
-git checkout -b {테스트용 브랜치 이름} {테스트할 브랜치 이름}
+git switch -c {테스트용 브랜치 이름} {테스트할 브랜치 이름}
 
 # 예시:  git checkout -b pr-100 origin/feature/100-check
 
 # 4. 요청사항 확인 
 
 # 5. 확인 후 테스트용 브랜치 삭제
-git checkout develop
+git switch develop
 git branch -D pr-100
 
 # 6. 요청사항 정상 확인 후 merge commit 작성 형식
