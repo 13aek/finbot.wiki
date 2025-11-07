@@ -16,14 +16,14 @@
 
 ```bash
 # 0. develop 최신화
-git checkout develop
+git switch develop
 git pull origin develop
 
 # git branch 업데이트 하는 방법 (다른 브랜치가 로컬에서 보이지 않는다면 해주세요)
 git fetch origin
 
 # 1. 새로운 브랜치 생성
-git checkout -b feature/이슈번호-기능명
+git switch -c feature/이슈번호-기능명
 
 # 2. 코드 작업 및 커밋
 git add .
@@ -35,7 +35,7 @@ git push origin feature/이슈번호-기능명
 # 4. GitHub에서 PR 생성 → develop merge
 
 # 5. 병합 완료 후 develop 최신화
-git checkout develop
+git switch develop
 git pull origin develop
 
 # 6. 불필요한 브랜치 삭제 (권장)
