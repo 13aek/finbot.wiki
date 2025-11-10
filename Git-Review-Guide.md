@@ -18,7 +18,7 @@ git branch -a
 # 3. 테스트용 브랜치 생성 및 이동
 git switch -c {테스트용 브랜치 이름} {테스트할 브랜치 이름}
 
-# 예시:  git checkout -b pr-100 origin/feature/100-check
+# 예시:  git switch -c pr-100 origin/feature/100-check
 
 # 4. 요청사항 확인 
 
